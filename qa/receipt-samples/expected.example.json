@@ -1,0 +1,9 @@
+{
+  "sample-01.jpg": {
+    "merchant": "Example Merchant",
+    "date": "2026-07-28",
+    "total": 42.5,
+    "tax": 3.12,
+    "category": "Meals"
+  }
+}

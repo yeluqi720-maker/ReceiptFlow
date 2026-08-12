@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ReceiptFlow UI Variants</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #e5e7eb;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #111827;
+      }
+
+      .variant {
+        width: 1440px;
+        height: 1024px;
+        overflow: hidden;
+        margin: 0 auto 40px;
+        position: relative;
+        background: #fff;
+      }
+
+      .nav {
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 56px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 760;
+        font-size: 20px;
+      }
+
+      .mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 7px;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+      }
+
+      .navlinks {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        font-size: 14px;
+      }
+
+      .button {
+        height: 42px;
+        padding: 0 18px;
+        border-radius: 7px;
+        border: 1px solid transparent;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 14px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 42px;
+        padding: 48px 56px 0;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 68px;
+        line-height: 0.96;
+        letter-spacing: 0;
+      }
+
+      .sub {
+        margin: 24px 0 0;
+        font-size: 18px;
+        line-height: 1.55;
+        max-width: 560px;
+      }
+
+      .trust {
+        margin-top: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 13px;
+      }
+
+      .pill {
+        border-radius: 999px;
+        padding: 8px 11px;
+        border: 1px solid currentColor;
+      }
+
+      .upload {
+        margin-top: 34px;
+        border-radius: 8px;
+        border: 1.5px dashed;
+        height: 208px;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .upload strong {
+        font-size: 21px;
+      }
+
+      .upload span {
+        font-size: 14px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 10px;
+      }
+
+      .surface {
+        border-radius: 8px;
+        border: 1px solid;
+        overflow: hidden;
+      }
+
+      .table-head,
+      .table-row {
+        display: grid;
+        grid-template-columns: 1.05fr 0.8fr 0.85fr 0.65fr 0.65fr 0.75fr;
+        align-items: center;
+        column-gap: 16px;
+        min-height: 50px;
+        padding: 0 18px;
+        font-size: 13px;
+      }
+
+      .table-head {
+        font-weight: 750;
+      }
+
+      .table-row {
+        border-top: 1px solid;
+      }
+
+      .preview-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px;
+      }
+
+      .preview-title {
+        font-size: 15px;
+        font-weight: 780;
+      }
+
+      .status {
+        border-radius: 999px;
+        padding: 6px 9px;
+        font-size: 12px;
+        font-weight: 720;
+      }
+
+      .receipt-strip {
+        display: grid;
+        grid-template-columns: 0.7fr 1.3fr;
+        gap: 18px;
+        padding: 18px;
+        border-top: 1px solid;
+      }
+
+      .receipt {
+        border-radius: 6px;
+        padding: 18px 16px;
+        min-height: 250px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+        line-height: 1.65;
+      }
+
+      .receipt b {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 10px;
+      }
+
+      .exportbar {
+        height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 18px;
+        border-top: 1px solid;
+      }
+
+      .seg {
+        display: flex;
+        border: 1px solid;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .seg span {
+        padding: 9px 13px;
+        font-size: 13px;
+        border-right: 1px solid;
+      }
+
+      .seg span:last-child {
+        border-right: 0;
+      }
+
+      .metric-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .metric {
+        border-radius: 8px;
+        padding: 16px;
+        border: 1px solid;
+      }
+
+      .metric strong {
+        display: block;
+        font-size: 24px;
+      }
+
+      .metric span {
+        font-size: 12px;
+      }
+
+      .v1 {
+        background: #fbfcfb;
+        color: #111827;
+      }
+
+      .v1 .mark,
+      .v1 .button.primary,
+      .v1 .status {
+        background: #0f766e;
+        color: #fff;
+      }
+
+      .v1 .button.secondary,
+      .v1 .pill {
+        border-color: #cbd5e1;
+        color: #334155;
+        background: #fff;
+      }
+
+      .v1 .upload {
+        border-color: #94a3b8;
+        background: #f8fafc;
+      }
+
+      .v1 .surface,
+      .v1 .metric {
+        border-color: #d9e2ec;
+        background: #fff;
+      }
+
+      .v1 .table-head {
+        background: #f1f5f9;
+      }
+
+      .v1 .table-row,
+      .v1 .receipt-strip,
+      .v1 .exportbar,
+      .v1 .seg,
+      .v1 .seg span {
+        border-color: #e2e8f0;
+      }
+
+      .v1 .receipt {
+        background: #f8fafc;
+        color: #475569;
+      }
+
+      .v2 {
+        background: #fffaf2;
+        color: #17202a;
+      }
+
+      .v2:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(#f3eadb 1px, transparent 1px), linear-gradient(90deg, #f3eadb 1px, transparent 1px);
+        background-size: 32px 32px;
+        opacity: 0.42;
+      }
+
+      .v2 > * {
+        position: relative;
+      }
+
+      .v2 .mark,
+      .v2 .button.primary,
+      .v2 .status {
+        background: #b93a32;
+        color: #fff;
+      }
+
+      .v2 .button.secondary,
+      .v2 .pill {
+        border-color: #d7b98d;
+        background: #fff7eb;
+        color: #633f19;
+      }
+
+      .v2 .upload {
+        border-color: #b88447;
+        background: #fffdf8;
+      }
+
+      .v2 h1 {
+        font-size: 62px;
+      }
+
+      .v2 .sub {
+        max-width: 520px;
+      }
+
+      .v2 .surface,
+      .v2 .metric {
+        border-color: #e4cba6;
+        background: #fffdf8;
+      }
+
+      .v2 .table-head {
+        background: #f6e8d1;
+      }
+
+      .v2 .table-row,
+      .v2 .receipt-strip,
+      .v2 .exportbar,
+      .v2 .seg,
+      .v2 .seg span {
+        border-color: #ecd7b8;
+      }
+
+      .v2 .receipt {
+        background: #f9efe0;
+        color: #684c2d;
+      }
+
+      .v3 {
+        background: #f4f7f6;
+        color: #101818;
+      }
+
+      .v3 .layout {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        height: 100%;
+      }
+
+      .v3 .side {
+        border-right: 1px solid #cddbd6;
+        padding: 28px;
+        background: #eaf1ee;
+      }
+
+      .v3 .side .brand {
+        margin-bottom: 42px;
+      }
+
+      .v3 .side a {
+        display: block;
+        padding: 12px 0;
+        font-size: 14px;
+        color: #3a5750;
+      }
+
+      .v3 .main {
+        padding: 32px 42px;
+      }
+
+      .v3 h1 {
+        font-size: 50px;
+      }
+
+      .v3 .hero {
+        display: block;
+        padding: 0;
+      }
+
+      .v3 .workgrid {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 22px;
+        margin-top: 28px;
+      }
+
+      .v3 .mark,
+      .v3 .button.primary,
+      .v3 .status {
+        background: #175c4c;
+        color: #fff;
+      }
+
+      .v3 .button.secondary,
+      .v3 .pill {
+        border-color: #b6c9c2;
+        background: #fff;
+        color: #2d4f47;
+      }
+
+      .v3 .upload {
+        border-color: #88a59b;
+        background: #ffffff;
+        height: 250px;
+      }
+
+      .v3 .surface,
+      .v3 .metric {
+        border-color: #cddbd6;
+        background: #fff;
+      }
+
+      .v3 .table-head {
+        background: #eaf1ee;
+      }
+
+      .v3 .table-row,
+      .v3 .receipt-strip,
+      .v3 .exportbar,
+      .v3 .seg,
+      .v3 .seg span {
+        border-color: #dbe7e2;
+      }
+
+      .v3 .receipt {
+        background: #f4f7f6;
+        color: #48665e;
+      }
+
+      .v4 {
+        background: #ffffff;
+        color: #202124;
+      }
+
+      .v4 .mark {
+        background: conic-gradient(from 30deg, #4285f4, #34a853, #fbbc04, #ea4335, #4285f4);
+        color: #fff;
+      }
+
+      .v4 .button.primary,
+      .v4 .status {
+        background: #188038;
+        color: #fff;
+      }
+
+      .v4 .button.secondary,
+      .v4 .pill {
+        border-color: #dadce0;
+        background: #fff;
+        color: #3c4043;
+      }
+
+      .v4 .hero {
+        grid-template-columns: 0.9fr 1.1fr;
+      }
+
+      .v4 h1 {
+        font-size: 62px;
+      }
+
+      .v4 .upload {
+        border-color: #34a853;
+        background: #f8fbf8;
+      }
+
+      .v4 .surface,
+      .v4 .metric {
+        border-color: #dadce0;
+        background: #fff;
+      }
+
+      .v4 .table-head {
+        background: #f8fafd;
+      }
+
+      .v4 .table-row,
+      .v4 .receipt-strip,
+      .v4 .exportbar,
+      .v4 .seg,
+      .v4 .seg span {
+        border-color: #e8eaed;
+      }
+
+      .v4 .receipt {
+        background: #f1f3f4;
+        color: #4d5156;
+      }
+
+      .v4 .sheets-tab {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 13px;
+        color: #188038;
+        font-weight: 740;
+      }
+
+      .v5 {
+        background: #111214;
+        color: #f7f8fb;
+      }
+
+      .v5 .nav {
+        border-bottom: 1px solid #2b2e35;
+      }
+
+      .v5 h1 {
+        font-size: 66px;
+      }
+
+      .v5 .sub {
+        color: #c9ced8;
+      }
+
+      .v5 .mark,
+      .v5 .button.primary,
+      .v5 .status {
+        background: #2dd4bf;
+        color: #061412;
+      }
+
+      .v5 .button.secondary,
+      .v5 .pill {
+        border-color: #3a3f49;
+        background: #191b20;
+        color: #e6e9ef;
+      }
+
+      .v5 .upload {
+        border-color: #2dd4bf;
+        background: #171a1f;
+      }
+
+      .v5 .surface,
+      .v5 .metric {
+        border-color: #2b2e35;
+        background: #171a1f;
+      }
+
+      .v5 .table-head {
+        background: #20242a;
+      }
+
+      .v5 .table-row,
+      .v5 .receipt-strip,
+      .v5 .exportbar,
+      .v5 .seg,
+      .v5 .seg span {
+        border-color: #2b2e35;
+      }
+
+      .v5 .receipt {
+        background: #0d0f12;
+        color: #aeb6c4;
+      }
+
+      .v5 .scanline {
+        height: 8px;
+        background: #2dd4bf;
+        width: 72%;
+        border-radius: 99px;
+        margin-top: 18px;
+        box-shadow: 0 0 28px rgba(45, 212, 191, 0.4);
+      }
+    </style>
+  </head>
+  <body>
+    <section id="variant-1" class="variant v1">
+      <nav class="nav">
+        <div class="brand"><div class="mark">R</div>ReceiptFlow</div>
+        <div class="navlinks">
+          <span>CSV</span><span>Excel</span><span>Google Sheets</span><span>Privacy</span>
+          <div class="button secondary">Free: 20 receipts</div>
+        </div>
+      </nav>
+      <main class="hero">
+        <div>
+          <h1>Receipt to spreadsheet in minutes.</h1>
+          <p class="sub">Upload receipts, invoices, or screenshots and review a clean table before exporting to CSV, Excel, or Google Sheets.</p>
+          <div class="trust">
+            <span class="pill">No account required</span>
+            <span class="pill">Files deleted after processing</span>
+            <span class="pill">US receipts first</span>
+          </div>
+          <div class="upload">
+            <strong>Drop receipts here</strong>
+            <span>JPG, PNG, WEBP, or PDF. Up to 10 files per batch.</span>
+            <div class="actions">
+              <div class="button primary">Choose files</div>
+              <div class="button secondary">Try sample</div>
+            </div>
+          </div>
+          <div class="metric-row">
+            <div class="metric"><strong>8</strong><span>files ready</span></div>
+            <div class="metric"><strong>92%</strong><span>fields confident</span></div>
+            <div class="metric"><strong>3</strong><span>export options</span></div>
+          </div>
+        </div>
+        <div class="surface">
+          <div class="preview-top"><div class="preview-title">Review extracted receipts</div><div class="status">Ready</div></div>
+          <div class="table-head"><span>Merchant</span><span>Date</span><span>Category</span><span>Total</span><span>Tax</span><span>Status</span></div>
+          <div class="table-row"><span>Staples</span><span>2026-03-14</span><span>Office Supplies</span><span>$84.19</span><span>$6.23</span><span>Ready</span></div>
+          <div class="table-row"><span>Shell</span><span>2026-03-15</span><span>Fuel</span><span>$58.40</span><span>$0.00</span><span>Ready</span></div>
+          <div class="table-row"><span>Dropbox</span><span>2026-03-16</span><span>Software</span><span>$19.99</span><span>$1.61</span><span>Ready</span></div>
+          <div class="receipt-strip">
+            <div class="receipt"><b>STAPLES</b>Copy paper<br/>Ink cartridge<br/>Subtotal 77.96<br/>Tax 6.23<br/>Total 84.19</div>
+            <div>
+              <div class="table-row"><span>Missing total</span><span>flagged</span><span>editable</span><span></span><span></span><span>Needs review</span></div>
+              <div class="table-row"><span>Batch category</span><span></span><span>Office Supplies</span><span></span><span></span><span>Applied</span></div>
+            </div>
+          </div>
+          <div class="exportbar"><div class="seg"><span>CSV</span><span>XLSX</span><span>Google Sheets</span></div><div class="button primary">Export after email</div></div>
+        </div>
+      </main>
+    </section>
+
+    <section id="variant-2" class="variant v2">
+      <nav class="nav">
+        <div class="brand"><div class="mark">R</div>ReceiptFlow</div>
+        <div class="navlinks"><span>For taxes</span><span>Examples</span><span>Privacy</span><div class="button secondary">No login</div></div>
+      </nav>
+      <main class="hero">
+        <div>
+          <h1>Clean up tax-season receipts.</h1>
+          <p class="sub">Turn a stack of small-business receipts into an editable expense sheet with dates, totals, sales tax, and categories already filled in.</p>
+          <div class="trust">
+            <span class="pill">Built for US receipts</span>
+            <span class="pill">Review before export</span>
+            <span class="pill">20 free receipts</span>
+          </div>
+          <div class="upload">
+            <strong>Upload your receipt stack</strong>
+            <span>Start without an account. Enter email only when exporting.</span>
+            <div class="actions"><div class="button primary">Upload receipts</div><div class="button secondary">View output</div></div>
+          </div>
+        </div>
+        <div class="surface">
+          <div class="preview-top"><div class="preview-title">March expense cleanup</div><div class="status">6 fixed</div></div>
+          <div class="table-head"><span>Merchant</span><span>Date</span><span>Category</span><span>Total</span><span>Tax</span><span>Status</span></div>
+          <div class="table-row"><span>Home Depot</span><span>2026-03-02</span><span>Supplies</span><span>$142.88</span><span>$10.55</span><span>Ready</span></div>
+          <div class="table-row"><span>Verizon</span><span>2026-03-04</span><span>Utilities</span><span>$96.12</span><span>$3.42</span><span>Ready</span></div>
+          <div class="table-row"><span>United</span><span>2026-03-12</span><span>Travel</span><span>$318.40</span><span>$0.00</span><span>Ready</span></div>
+          <div class="receipt-strip">
+            <div class="receipt"><b>HOME DEPOT</b>Paint rollers<br/>Tape<br/>Hardware<br/>Tax 10.55<br/>Total 142.88</div>
+            <div>
+              <div class="metric-row">
+                <div class="metric"><strong>$557</strong><span>total expenses</span></div>
+                <div class="metric"><strong>$14</strong><span>sales tax</span></div>
+                <div class="metric"><strong>CSV</strong><span>ready</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="exportbar"><div class="seg"><span>CSV</span><span>Excel</span><span>Sheets</span></div><div class="button primary">Send export link</div></div>
+        </div>
+      </main>
+    </section>
+
+    <section id="variant-3" class="variant v3">
+      <div class="layout">
+        <aside class="side">
+          <div class="brand"><div class="mark">R</div>ReceiptFlow</div>
+          <a>Upload inbox</a>
+          <a>Review table</a>
+          <a>Exports</a>
+          <a>Privacy</a>
+          <div class="metric" style="margin-top: 390px;"><strong>10</strong><span>batch limit</span></div>
+        </aside>
+        <main class="main">
+          <nav class="nav" style="padding:0;height:48px;">
+            <div></div>
+            <div class="navlinks"><span>Bookkeeper cleanup mode</span><div class="button secondary">No client folders in V1</div></div>
+          </nav>
+          <section class="hero">
+            <h1>From client receipts to clean rows.</h1>
+            <p class="sub">A focused workspace for uploading messy files, checking low-confidence fields, and exporting a client-ready spreadsheet.</p>
+            <div class="workgrid">
+              <div>
+                <div class="upload">
+                  <strong>Upload mixed receipt files</strong>
+                  <span>Photos, PDFs, and purchase screenshots become rows.</span>
+                  <div class="actions"><div class="button primary">Choose batch</div><div class="button secondary">Add sample set</div></div>
+                </div>
+                <div class="metric-row">
+                  <div class="metric"><strong>4</strong><span>need review</span></div>
+                  <div class="metric"><strong>12</strong><span>ready rows</span></div>
+                  <div class="metric"><strong>24h</strong><span>file deletion</span></div>
+                </div>
+              </div>
+              <div class="surface">
+                <div class="preview-top"><div class="preview-title">Client cleanup table</div><div class="status">Needs review</div></div>
+                <div class="table-head"><span>Merchant</span><span>Date</span><span>Category</span><span>Total</span><span>Tax</span><span>Status</span></div>
+                <div class="table-row"><span>Costco</span><span>2026-04-06</span><span>Meals</span><span>$73.12</span><span>$5.44</span><span>Ready</span></div>
+                <div class="table-row"><span>FedEx</span><span>2026-04-08</span><span>Shipping</span><span>$28.70</span><span>$2.12</span><span>Ready</span></div>
+                <div class="table-row"><span>Unknown</span><span></span><span>Other</span><span>$41.09</span><span></span><span>Needs review</span></div>
+                <div class="receipt-strip">
+                  <div class="receipt"><b>RECEIPT PREVIEW</b>Low contrast scan<br/>Merchant unclear<br/>Total 41.09<br/>Tap row to fix</div>
+                  <div class="table-row"><span>Bulk action</span><span></span><span>Professional Services</span><span></span><span></span><span>Apply</span></div>
+                </div>
+                <div class="exportbar"><div class="seg"><span>CSV</span><span>XLSX</span><span>Sheets</span></div><div class="button primary">Export reviewed rows</div></div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </section>
+
+    <section id="variant-4" class="variant v4">
+      <nav class="nav">
+        <div class="brand"><div class="mark">R</div>ReceiptFlow</div>
+        <div class="navlinks"><span>Sheets export</span><span>CSV</span><span>XLSX</span><div class="button secondary">20 free receipts</div></div>
+      </nav>
+      <main class="hero">
+        <div>
+          <div class="sheets-tab">Google Sheets-ready output</div>
+          <h1>Scan receipts straight to a new Sheet.</h1>
+          <p class="sub">Review extracted receipt rows, enter your email, and create a Google Sheet from the final table.</p>
+          <div class="trust">
+            <span class="pill">OAuth only at export</span>
+            <span class="pill">CSV fallback</span>
+            <span class="pill">No ReceiptFlow account</span>
+          </div>
+          <div class="upload">
+            <strong>Select receipt files</strong>
+            <span>The upload starts here. The spreadsheet appears before sign-in.</span>
+            <div class="actions"><div class="button primary">Upload files</div><div class="button secondary">Use demo receipts</div></div>
+          </div>
+        </div>
+        <div class="surface">
+          <div class="preview-top"><div class="preview-title">Receipts - Google Sheet preview</div><div class="status">Sheet ready</div></div>
+          <div class="table-head"><span>Merchant</span><span>Date</span><span>Category</span><span>Total</span><span>Tax</span><span>Status</span></div>
+          <div class="table-row"><span>Target</span><span>2026-05-10</span><span>Office Supplies</span><span>$42.28</span><span>$3.12</span><span>Ready</span></div>
+          <div class="table-row"><span>Lyft</span><span>2026-05-11</span><span>Travel</span><span>$23.90</span><span>$0.00</span><span>Ready</span></div>
+          <div class="table-row"><span>Canva</span><span>2026-05-12</span><span>Software</span><span>$14.99</span><span>$1.13</span><span>Ready</span></div>
+          <div class="receipt-strip">
+            <div class="receipt"><b>TARGET</b>USB cable<br/>Notebook<br/>Subtotal 39.16<br/>Tax 3.12<br/>Total 42.28</div>
+            <div>
+              <div class="metric-row">
+                <div class="metric"><strong>A:H</strong><span>fixed columns</span></div>
+                <div class="metric"><strong>1</strong><span>new Sheet</span></div>
+                <div class="metric"><strong>0</strong><span>saved history</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="exportbar"><div class="seg"><span>CSV</span><span>XLSX</span><span>Google Sheets</span></div><div class="button primary">Create Google Sheet</div></div>
+        </div>
+      </main>
+    </section>
+
+    <section id="variant-5" class="variant v5">
+      <nav class="nav">
+        <div class="brand"><div class="mark">R</div>ReceiptFlow</div>
+        <div class="navlinks"><span>AI OCR</span><span>Review</span><span>Export</span><div class="button secondary">Private by default</div></div>
+      </nav>
+      <main class="hero">
+        <div>
+          <h1>AI extracts the rows. You stay in control.</h1>
+          <p class="sub">ReceiptFlow reads messy files, flags uncertain fields, and gives you the final edit before anything gets exported.</p>
+          <div class="trust">
+            <span class="pill">Field confidence</span>
+            <span class="pill">Manual edits</span>
+            <span class="pill">Export after email</span>
+          </div>
+          <div class="upload">
+            <strong>Start AI extraction</strong>
+            <span>Drop a receipt batch to create editable spreadsheet rows.</span>
+            <div class="scanline"></div>
+            <div class="actions"><div class="button primary">Upload batch</div><div class="button secondary">Run sample</div></div>
+          </div>
+        </div>
+        <div class="surface">
+          <div class="preview-top"><div class="preview-title">Extraction console</div><div class="status">92% confident</div></div>
+          <div class="table-head"><span>Merchant</span><span>Date</span><span>Category</span><span>Total</span><span>Tax</span><span>Status</span></div>
+          <div class="table-row"><span>Adobe</span><span>2026-06-01</span><span>Software</span><span>$59.99</span><span>$4.50</span><span>Ready</span></div>
+          <div class="table-row"><span>Marriott</span><span>2026-06-04</span><span>Travel</span><span>$186.22</span><span>$18.62</span><span>Ready</span></div>
+          <div class="table-row"><span>Unclear scan</span><span>2026-06-07</span><span>Other</span><span></span><span></span><span>Needs review</span></div>
+          <div class="receipt-strip">
+            <div class="receipt"><b>AI READOUT</b>merchant: unclear<br/>date: high<br/>total: missing<br/>category: low<br/>action: review row</div>
+            <div>
+              <div class="table-row"><span>Rule</span><span></span><span>Never invent total</span><span></span><span></span><span>Active</span></div>
+              <div class="table-row"><span>Fallback</span><span></span><span>CSV/XLSX</span><span></span><span></span><span>Available</span></div>
+            </div>
+          </div>
+          <div class="exportbar"><div class="seg"><span>CSV</span><span>XLSX</span><span>Sheets</span></div><div class="button primary">Continue to email</div></div>
+        </div>
+      </main>
+    </section>
+  </body>
+</html>

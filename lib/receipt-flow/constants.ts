@@ -1,0 +1,56 @@
+import type { ReceiptRow } from "@/types/receipt";
+
+export const prototypeCategories = [
+  "Office Supplies",
+  "Meals",
+  "Travel",
+  "Software",
+  "Fuel",
+  "Utilities",
+  "Rent",
+  "Professional Services",
+  "Advertising",
+  "Other",
+];
+
+export const prototypeSampleRows: ReceiptRow[] = [
+  {
+    id: "sample-1",
+    sourceFilename: "sample-home-depot.jpg",
+    merchant: "Home Depot",
+    date: "2026-03-02",
+    category: "Office Supplies",
+    total: 142.88,
+    tax: 10.55,
+    currency: "USD",
+    notes: "",
+    status: "ready",
+    warnings: [],
+  },
+  {
+    id: "sample-2",
+    sourceFilename: "sample-verizon.jpg",
+    merchant: "Verizon",
+    date: "2026-03-04",
+    category: "Utilities",
+    total: 96.12,
+    tax: 3.42,
+    currency: "USD",
+    notes: "",
+    status: "ready",
+    warnings: [],
+  },
+  {
+    id: "sample-3",
+    sourceFilename: "sample-united.jpg",
+    merchant: "United",
+    date: "2026-03-12",
+    category: "Travel",
+    total: 318.4,
+    tax: 0,
+    currency: "USD",
+    notes: "",
+    status: "ready",
+    warnings: [],
+  },
+];

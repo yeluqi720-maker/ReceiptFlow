@@ -1,0 +1,36 @@
+{
+  "name": "receiptflow",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "qa:interaction": "node qa/interaction-check.js",
+    "qa:smoke": "node qa/smoke-check.js",
+    "qa:capture": "node qa/capture-implementation.js",
+    "qa:production-ocr-gate": "node qa/production-ocr-gate-check.js",
+    "qa:production-readiness": "node qa/production-readiness-check.js",
+    "qa:supabase-live": "node qa/supabase-live-check.js",
+    "qa:google-oauth-config": "node qa/google-oauth-config-check.js",
+    "qa:openai-ocr-samples": "node qa/openai-ocr-sample-check.js",
+    "qa:upload-validation": "node qa/upload-validation-check.js",
+    "qa:export-files": "node qa/export-file-check.js"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.1",
+    "@types/react-dom": "^19.0.2",
+    "autoprefixer": "^10.4.20",
+    "playwright": "^1.62.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,11 @@
+.next
+node_modules
+out
+dist
+.env
+.env.local
+*.log
+qa/reports/
+qa/receipt-samples/*
+!qa/receipt-samples/README.md
+!qa/receipt-samples/expected.example.json
