@@ -189,3 +189,10 @@ Current verification status:
 - `pnpm.cmd qa:openai-ocr-samples` is blocked because `OPENAI_RECEIPT_MODEL` and 30 private receipt samples are missing.
 - `pnpm.cmd qa:upload-validation` verifies synthetic local validation cases through `/api/ocr/extract`; it does not replace real receipt-file upload validation.
 - `pnpm.cmd qa:production-readiness` is expected to fail locally until Google, OpenAI, and Vercel production env are configured.
+- 2026-08-12 launch push: Vercel project `receipt-flow` is linked and deployed to `https://receipt-flow-rho.vercel.app`.
+- 2026-08-12 launch push: `pnpm.cmd qa:supabase-live` passes against the restored live Supabase project.
+- 2026-08-12 launch push: `pnpm.cmd qa:smoke`, `pnpm.cmd qa:interaction`, `pnpm.cmd qa:capture`, `pnpm.cmd qa:export-files`, and `pnpm.cmd qa:production-ocr-gate` pass against `RECEIPTFLOW_BASE_URL=https://receipt-flow-rho.vercel.app`.
+- 2026-08-12 launch push: production cleanup route returns success when called with `Authorization: Bearer <CLEANUP_SECRET>`.
+- 2026-08-12 launch push: Google OAuth live export remains blocked because Google OAuth client id/secret are not available in local or Vercel production env.
+- 2026-08-12 launch push: OpenAI OCR sample verification remains blocked because no private receipt samples are present and production OpenAI model selection has not been sample-validated.
+- 2026-08-12 launch push: Vercel cleanup cron is configured in `vercel.json`, but a real scheduled cron execution has not yet been observed in Vercel logs.

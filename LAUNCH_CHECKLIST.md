@@ -22,7 +22,7 @@ Audit date: 2026-08-12
 - [x] Supabase lead insert works with live Supabase credentials from prior local verification.
 - [x] `export_sessions` implemented for Google OAuth flow.
 - [x] Supabase-backed rate limiting implemented and verified with live Supabase env from prior local verification.
-- [x] Temporary cleanup route works with live Supabase and `CLEANUP_SECRET` from prior local verification.
+- [x] Temporary cleanup route works with live Supabase and `CLEANUP_SECRET`.
 - [x] Public OCR is blocked when required production env is incomplete.
 
 ## QA
@@ -34,7 +34,7 @@ Audit date: 2026-08-12
 - [x] Email gate tested in browser automation.
 - [x] CSV/XLSX files generated and parsed successfully by local QA.
 - [x] Google Sheets fallback tested in browser automation.
-- [ ] No console errors on main flow.
+- [x] No console errors on main flow.
 
 ## Analytics
 
@@ -56,7 +56,7 @@ Audit date: 2026-08-12
 - [x] Uploaded-file helper uses private Supabase Storage paths by default.
 - [x] Export sessions expire within 30 minutes.
 - [x] Public OCR fails closed when Supabase/rate-limit/cleanup/OpenAI production config is incomplete.
-- [x] Retention cleanup verified in a configured Supabase project.
+- [x] Retention cleanup verified in a configured Supabase project and via production cleanup route.
 - [x] Privacy copy reviewed against current no-history/no-login behavior.
 
 ## SEO
@@ -84,12 +84,18 @@ Audit date: 2026-08-12
 - 2026-08-12 audit: Vercel CLI is installed and authenticated, but this codebase is not linked to a Vercel project and no ReceiptFlow project appears in the accessible project list.
 - 2026-08-12 audit: `pnpm.cmd qa:supabase-live` failed with `fetch failed`; current live Supabase/rate-limit/cleanup verification could not be reconfirmed this round.
 - 2026-08-12 audit: production-mode local export QA returns safe `export_rate_limit_unavailable` when Supabase-backed export rate limiting is unavailable, so production smoke/export-file QA is not passing in the current environment.
+- 2026-08-12 launch push: Vercel project `receipt-flow` is linked and production deploy is ready at `https://receipt-flow-rho.vercel.app`.
+- 2026-08-12 launch push: Vercel project settings were corrected to the Next.js framework with automatic output directory detection.
+- 2026-08-12 launch push: production smoke, interaction, capture, CSV/XLSX export-file QA, and production OCR gate checks pass against `https://receipt-flow-rho.vercel.app`.
+- 2026-08-12 launch push: production cleanup route was manually invoked with `CLEANUP_SECRET` and returned success, deleting expired sessions and old temporary files.
+- 2026-08-12 launch push: Vercel production env contains app/Supabase/cleanup/OAuth-state variables, but still lacks live `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `OPENAI_API_KEY`, and a validated non-placeholder `OPENAI_RECEIPT_MODEL`.
+- 2026-08-12 launch push: `vercel.json` deploys the cleanup cron path, but a real scheduled Vercel Cron trigger/log has not been observed yet.
 
 ## Launch Decision
 
 - [x] Known limitations documented.
-- [ ] Cost limits enabled and verified in production.
+- [x] Cost limits enabled and verified in production for currently enabled export paths.
 - [ ] Founder validation plan ready.
-- [ ] Production smoke test completed.
+- [x] Production smoke test completed.
 
 Current decision: not ready for public launch.
