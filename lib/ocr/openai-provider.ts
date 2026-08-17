@@ -47,8 +47,21 @@ Do not include prose.
 If a field is unreadable or missing, return null and add a warning.
 Normalize date to YYYY-MM-DD.
 Use USD if the receipt appears US-based and currency is not shown.
-Choose one category from the allowed category list.
+Choose one category from this allowed category list only: Meals, Travel, Office Supplies, Software, Fuel, Utilities, Rent, Professional Services, Advertising, Other.
 Never invent a total, tax, merchant, or date.`;
+
+const ALLOWED_CATEGORIES = [
+  "Meals",
+  "Travel",
+  "Office Supplies",
+  "Software",
+  "Fuel",
+  "Utilities",
+  "Rent",
+  "Professional Services",
+  "Advertising",
+  "Other",
+] as const;
 
 const RECEIPT_SCHEMA = {
   type: "object",
@@ -366,7 +379,7 @@ function normalizeOpenAIReceiptJson(parsed: OpenAIReceiptJson): ReceiptExtractio
     total: nullableNumber(parsed.total),
     tax: nullableNumber(parsed.tax),
     currency: nullableString(parsed.currency),
-    category: nullableString(parsed.category) ?? "Other",
+    category: normalizeCategory(parsed.category),
     notes: nullableString(parsed.notes),
     confidence: normalizeConfidence(parsed.confidence),
     warnings,
@@ -400,6 +413,27 @@ function nullableString(value: string | null | undefined) {
 
 function nullableNumber(value: number | null | undefined) {
   return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+function normalizeCategory(value: string | null | undefined) {
+  const category = nullableString(value);
+  if (!category) return "Other";
+
+  const exact = ALLOWED_CATEGORIES.find((allowed) => allowed.toLowerCase() === category.toLowerCase());
+  if (exact) return exact;
+
+  const normalized = category.toLowerCase().replace(/[^a-z]+/g, " ").trim();
+  if (/\b(meal|food|restaurant|dining|entertainment|coffee|cafe)\b/.test(normalized)) return "Meals";
+  if (/\b(travel|hotel|flight|airline|taxi|rideshare|uber|lyft|parking)\b/.test(normalized)) return "Travel";
+  if (/\b(office|suppl|stationery|paper|printer|hardware|tools)\b/.test(normalized)) return "Office Supplies";
+  if (/\b(software|saas|subscription|cloud|app)\b/.test(normalized)) return "Software";
+  if (/\b(fuel|gas|gasoline|diesel)\b/.test(normalized)) return "Fuel";
+  if (/\b(utilities|utility|electric|water|phone|internet|telecom)\b/.test(normalized)) return "Utilities";
+  if (/\b(rent|lease)\b/.test(normalized)) return "Rent";
+  if (/\b(professional|legal|accounting|consulting|service)\b/.test(normalized)) return "Professional Services";
+  if (/\b(advertising|ads|marketing|promotion)\b/.test(normalized)) return "Advertising";
+
+  return "Other";
 }
 
 function assertServerOnly() {

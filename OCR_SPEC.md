@@ -104,6 +104,7 @@ Category choices:
 
 Category normalization:
 - Prototype labels such as `Supplies` should map to production category `Office Supplies`.
+- OpenAI-compatible providers may return near-match labels such as `Meals & Entertainment`; the server must normalize every provider category into the allowed V1 category list before exposing rows or exports.
 - Export should use production category names.
 
 Prompt skeleton:
