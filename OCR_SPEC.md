@@ -76,6 +76,10 @@ type ReceiptExtractionResult = {
 }
 ```
 
+Implementation note:
+- The OpenAI Responses API provider uses strict JSON schema output.
+- Nested `confidence` fields are required in the schema and may be returned as `null`; the server normalizes confidence before exposing receipt rows so UI confidence values remain numeric-only.
+
 ## 5. Prompt Requirements
 
 System behavior:

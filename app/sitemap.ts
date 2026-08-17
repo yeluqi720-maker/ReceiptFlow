@@ -1,6 +1,16 @@
 import type { MetadataRoute } from "next";
 
-const routes = ["/", "/receipt-to-spreadsheet", "/scan-receipts-to-google-sheets", "/receipt-to-csv"] as const;
+const routes = [
+  "/",
+  "/receipt-to-spreadsheet",
+  "/scan-receipts-to-google-sheets",
+  "/receipt-to-csv",
+  "/receipt-to-excel",
+  "/scan-receipts-to-excel",
+  "/receipt-ocr-online",
+  "/receipt-scanner-for-taxes",
+  "/receipt-scanner-for-small-business",
+] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();

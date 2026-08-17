@@ -1851,6 +1851,314 @@ Before final response:
 
 ---
 
+## T31A: Build Keyword Evidence Matrix
+
+Goal:
+- Turn the overseas SEO/growth research direction into a source-backed keyword matrix.
+
+Depends on:
+- T30-T31 preferred, but can be documentation-only before implementation.
+
+Likely files:
+- `SEO_CONTENT_PLAN.md`
+- optionally `docs/seo-keyword-research.md` if the report becomes long
+
+Completion criteria:
+- Keywords are grouped by intent, page target, priority, negative match status, and evidence source.
+- Paid-tool limits are stated clearly instead of inventing metrics.
+- No product scope changes are introduced.
+
+Complete Codex prompt:
+
+```text
+You are working in D:\CH项目\ReceiptFlow.
+
+Act as an overseas SEO and growth specialist for ReceiptFlow.
+
+Read these files before editing:
+- AGENTS.md
+- PRD.md
+- SEO_CONTENT_PLAN.md
+- TECH_SPEC.md
+- current app SEO routes
+
+Execute only task T31A from CODEX_TASK_PROMPTS.md: build a keyword evidence matrix for ReceiptFlow.
+
+Scope:
+- Focus only on the US English market.
+- Research and organize keywords around the no-login receipt-to-spreadsheet workflow.
+- Required keyword clusters:
+  - receipt to spreadsheet / receipt to excel
+  - scan receipts to excel
+  - receipt to csv / receipt to csv converter
+  - scan receipts to google sheets
+  - receipt OCR online
+  - receipt scanner for taxes
+  - receipt scanner for small business / business
+  - receipt organizer for bookkeepers
+- Include negative/excluded keyword groups:
+  - cash back
+  - rewards
+  - gift cards
+  - Fetch / Receipt Hog style rewards apps
+  - fake receipt
+  - receipt printer
+  - template-only intent when it does not involve OCR/upload
+- Use available public evidence:
+  - Google Autocomplete
+  - Google Trends links or screenshots/notes when accessible
+  - Google Ads Keyword Planner only if account access is available
+  - Similarweb/Semrush/Ahrefs only if public pages or credentials are available
+  - SERP competitor pages and pricing pages
+- If a paid tool blocks access or requires login, state that limitation and do not fabricate search volume, CPC, KD, traffic, or backlink numbers.
+- Separate observed evidence from inferred recommendations.
+- Do not add login, accounting-suite positioning, cashback/rewards positioning, QuickBooks/Xero integration, saved history, Stripe, or broad feature changes.
+
+Output:
+- Add or update a Markdown keyword matrix with columns:
+  - keyword
+  - intent
+  - funnel stage
+  - priority P0/P1/P2
+  - target page
+  - evidence source URL/tool
+  - observed metric if available
+  - inferred note
+  - action
+- Keep exact source URLs.
+
+Acceptance:
+- Matrix clearly tells a future Codex run which pages to build and which keywords to avoid.
+- No unverified paid-tool metrics are presented as facts.
+- Documentation-only task; pnpm build is not required unless code changes are made.
+
+Before final response:
+- Summarize sources used, data limitations, changed files, and recommended next task.
+```
+
+---
+
+## T31B: Expand SEO Page Cluster Without Redesign
+
+Goal:
+- Add the next high-intent SEO pages while preserving the existing tool-first UX.
+
+Depends on:
+- T29-T31.
+- T31A recommended.
+
+Likely files:
+- `app/receipt-to-excel/page.tsx`
+- `app/scan-receipts-to-excel/page.tsx`
+- `app/receipt-ocr-online/page.tsx`
+- `app/receipt-scanner-for-taxes/page.tsx`
+- `app/receipt-scanner-for-small-business/page.tsx`
+- `app/sitemap.ts`
+- shared SEO content/helpers if present
+- `SEO_CONTENT_PLAN.md`
+
+Completion criteria:
+- New pages build with unique metadata and exact-intent H1s.
+- Upload tool remains above the fold.
+- Pages link to each other without keyword stuffing.
+
+Complete Codex prompt:
+
+```text
+You are working in D:\CH项目\ReceiptFlow.
+
+Read these files before editing:
+- AGENTS.md
+- PRD.md
+- SEO_CONTENT_PLAN.md
+- TECH_SPEC.md
+- UX_FLOW_SPEC.md
+- design-qa.md
+- current SEO route files
+- current reusable ReceiptFlow tool component
+
+Execute only task T31B from CODEX_TASK_PROMPTS.md: expand the SEO page cluster without redesigning the app.
+
+Scope:
+- Add only high-intent acquisition pages that match ReceiptFlow's current product:
+  - /receipt-to-excel
+  - /scan-receipts-to-excel
+  - /receipt-ocr-online
+  - /receipt-scanner-for-taxes
+  - /receipt-scanner-for-small-business
+- Each page must:
+  - use one exact-intent H1
+  - have unique title and meta description
+  - show the upload tool above the fold
+  - include short practical copy, example output fields, privacy/no-login copy, FAQ, and internal links
+  - reuse the existing ReceiptFlow tool component
+- Preserve Demo 2 / Tax Desk visual baseline.
+- Do not create a marketing-only landing page.
+- Do not hide upload below long content.
+- Do not keyword-stuff every page with every keyword.
+- Do not claim tax compliance, accounting integration, cashback, rewards, or guaranteed IRS-ready output.
+- Do not add login, saved history, Stripe, QuickBooks/Xero, employee workflows, or account settings.
+
+Acceptance:
+- All new routes build.
+- `app/sitemap.ts` includes crawlable new routes if sitemap is manually maintained.
+- Existing three launch pages still build.
+- Upload remains no-login and above the fold on desktop and mobile.
+- pnpm build passes.
+
+Before final response:
+- Run pnpm build.
+- If visual output changes materially, run/update visual QA per AGENTS.md.
+- Summarize changed files, routes added, metadata choices, and verification.
+```
+
+---
+
+## T31C: Prepare Google Ads Test Pack
+
+Goal:
+- Create a practical Google Ads launch pack for exact/phrase-match validation.
+
+Depends on:
+- T31A recommended.
+- T31B recommended for matching landing pages.
+
+Likely files:
+- `docs/google-ads-test-pack.md` or `SEO_CONTENT_PLAN.md`
+
+Completion criteria:
+- Ad groups, keywords, negative keywords, landing pages, copy, and measurement events are specified.
+- The plan avoids broad-match waste and off-positioning.
+
+Complete Codex prompt:
+
+```text
+You are working in D:\CH项目\ReceiptFlow.
+
+Act as a performance marketer for a US no-login receipt-to-spreadsheet tool.
+
+Read these files before editing:
+- AGENTS.md
+- PRD.md
+- SEO_CONTENT_PLAN.md
+- TECH_SPEC.md
+- PRIVACY_SECURITY_SPEC.md
+- current SEO routes
+- analytics event helper if present
+
+Execute only task T31C from CODEX_TASK_PROMPTS.md: prepare a Google Ads test pack for ReceiptFlow.
+
+Scope:
+- Create a Markdown Google Ads test plan.
+- Use only exact and phrase match for the first test.
+- Required ad groups:
+  - Receipt to Spreadsheet / Excel
+  - Receipt to CSV
+  - Scan Receipts to Google Sheets
+  - Receipt Scanner for Taxes
+  - Receipt OCR Online
+- For each ad group include:
+  - exact/phrase keywords
+  - negative keywords
+  - matching landing page
+  - 2-3 headline variants
+  - 2 description variants
+  - primary conversion event
+  - budget/cap recommendation
+  - stop/scale rule
+- Required negative keywords:
+  - cash back
+  - rewards
+  - gift cards
+  - fetch
+  - receipt hog
+  - fake receipt
+  - receipt printer
+  - template
+  - job
+  - salary
+- Do not recommend broad match until upload/email/export conversion data exists.
+- Do not promise accounting/tax compliance.
+- Do not use competitor trademarks in ad copy.
+- Do not send receipt contents, merchant names, totals, filenames, or raw OCR text to analytics.
+
+Acceptance:
+- A future operator can copy the plan into Google Ads with minimal interpretation.
+- Every ad group maps to a specific landing page.
+- Wasteful rewards/cashback intent is explicitly excluded.
+- Documentation-only task; pnpm build is not required unless code changes are made.
+
+Before final response:
+- Summarize changed files, campaign structure, and remaining account-only setup actions.
+```
+
+---
+
+## T31D: Create 30-Day Organic Growth Experiment Plan
+
+Goal:
+- Convert SEO research into a 30-day founder-executable growth plan.
+
+Depends on:
+- T31A recommended.
+
+Likely files:
+- `docs/organic-growth-plan.md` or `SEO_CONTENT_PLAN.md`
+
+Completion criteria:
+- Weekly experiments, distribution channels, assets, KPIs, and no-go boundaries are documented.
+
+Complete Codex prompt:
+
+```text
+You are working in D:\CH项目\ReceiptFlow.
+
+Act as an overseas website growth operator for ReceiptFlow.
+
+Read these files before editing:
+- AGENTS.md
+- PRD.md
+- SEO_CONTENT_PLAN.md
+- TECH_SPEC.md
+- PRIVACY_SECURITY_SPEC.md
+- LAUNCH_CHECKLIST.md
+
+Execute only task T31D from CODEX_TASK_PROMPTS.md: create a 30-day organic growth experiment plan.
+
+Scope:
+- Create a Markdown plan for the US market.
+- Focus on low-budget channels:
+  - SEO page publishing
+  - Google Sheets/Excel workflow content
+  - tax-season content
+  - founder-led Reddit/Quora/HN-style answers where appropriate
+  - Product Hunt and AI/tool directories
+  - bookkeeper/freelancer outreach
+  - template lead magnets
+- Include weekly plan for days 1-30.
+- Include required assets, owner actions, target KPI, tracking event, and decision rule for each experiment.
+- Respect ReceiptFlow's V1 scope:
+  - no login
+  - no saved receipt history
+  - no accounting-suite claims
+  - no tax filing claims
+  - no cashback/rewards positioning
+  - no QuickBooks/Xero integrations unless explicitly built later
+- Include privacy-safe analytics requirements.
+- Separate actions Codex can do locally from user-only actions like posting from real accounts, accessing Google Ads, or submitting to directories.
+
+Acceptance:
+- Plan is concrete enough for Codex or a founder to execute week by week.
+- Each experiment has a KPI and stop/continue rule.
+- No tactic depends on spam, fake reviews, scraped private data, copyright infringement, or platform rule evasion.
+- Documentation-only task; pnpm build is not required unless code changes are made.
+
+Before final response:
+- Summarize changed files, first 7-day actions, and any user-only actions.
+```
+
+---
+
 ## T32: Add Analytics Event Helper
 
 Goal:

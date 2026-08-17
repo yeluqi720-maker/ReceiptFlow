@@ -4,6 +4,7 @@ import { OcrProviderError, type OcrConfidence, type ReceiptExtractionResult, typ
 type OpenAIReceiptConfig = {
   apiKey: string;
   model: string;
+  baseUrl: string;
 };
 
 type OpenAIResponsePayload = {
@@ -16,7 +17,16 @@ type OpenAIResponsePayload = {
   }>;
   error?: {
     message?: string;
+    code?: string;
   };
+  message?: string;
+  msg?: string;
+  choices?: Array<{
+    message?: {
+      content?: string | Array<{ type?: string; text?: string }>;
+    };
+    text?: string;
+  }>;
 };
 
 type OpenAIReceiptJson = {
@@ -70,13 +80,14 @@ const RECEIPT_SCHEMA = {
     confidence: {
       type: "object",
       additionalProperties: false,
+      required: ["merchant", "date", "total", "tax", "currency", "category"],
       properties: {
-        merchant: { type: "number", minimum: 0, maximum: 1 },
-        date: { type: "number", minimum: 0, maximum: 1 },
-        total: { type: "number", minimum: 0, maximum: 1 },
-        tax: { type: "number", minimum: 0, maximum: 1 },
-        currency: { type: "number", minimum: 0, maximum: 1 },
-        category: { type: "number", minimum: 0, maximum: 1 },
+        merchant: { type: ["number", "null"] },
+        date: { type: ["number", "null"] },
+        total: { type: ["number", "null"] },
+        tax: { type: ["number", "null"] },
+        currency: { type: ["number", "null"] },
+        category: { type: ["number", "null"] },
       },
     },
     warnings: {
@@ -91,38 +102,7 @@ export const openAIReceiptExtractionProvider: ReceiptExtractionProvider = {
   async extractReceipt(input) {
     const startedAt = Date.now();
     const config = getOpenAIReceiptConfig();
-    const content = await buildReceiptContent(input);
-
-    const response = await fetch("https://api.openai.com/v1/responses", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${config.apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: config.model,
-        input: [
-          {
-            role: "user",
-            content,
-          },
-        ],
-        text: {
-          format: {
-            type: "json_schema",
-            name: "receipt_extraction",
-            strict: true,
-            schema: RECEIPT_SCHEMA,
-          },
-        },
-      }),
-    });
-
-    const payload = (await response.json()) as OpenAIResponsePayload;
-
-    if (!response.ok) {
-      throw new OcrProviderError("ocr_provider_error", payload.error?.message ?? "OpenAI OCR request failed.");
-    }
+    const payload = await requestReceiptExtraction(config, input);
 
     const parsed = parseStructuredReceiptPayload(payload);
 
@@ -135,11 +115,96 @@ export const openAIReceiptExtractionProvider: ReceiptExtractionProvider = {
   },
 };
 
+async function requestReceiptExtraction(config: OpenAIReceiptConfig, input: ReceiptFileInput) {
+  if (process.env.OPENAI_OCR_API === "chat" || isLikelyChatOnlyModel(config.model)) {
+    return requestChatCompletionsReceiptExtraction(config, input);
+  }
+
+  try {
+    return await requestResponsesReceiptExtraction(config, input);
+  } catch (error) {
+    if (error instanceof OcrProviderError) {
+      return requestChatCompletionsReceiptExtraction(config, input);
+    }
+    throw error;
+  }
+}
+
+async function requestResponsesReceiptExtraction(config: OpenAIReceiptConfig, input: ReceiptFileInput) {
+  const content = await buildResponsesReceiptContent(input);
+
+  const response = await fetch(`${config.baseUrl}/responses`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${config.apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model: config.model,
+      input: [
+        {
+          role: "user",
+          content,
+        },
+      ],
+      text: {
+        format: {
+          type: "json_schema",
+          name: "receipt_extraction",
+          strict: true,
+          schema: RECEIPT_SCHEMA,
+        },
+      },
+    }),
+  });
+
+  const rawPayload = await response.text();
+  const payload = parseOpenAIResponsePayload(rawPayload);
+
+  if (!response.ok) {
+    throw new OcrProviderError("ocr_provider_error", openAIErrorMessage(response.status, payload, rawPayload));
+  }
+
+  return payload;
+}
+
+async function requestChatCompletionsReceiptExtraction(config: OpenAIReceiptConfig, input: ReceiptFileInput) {
+  const content = await buildChatReceiptContent(input);
+
+  const response = await fetch(`${config.baseUrl}/chat/completions`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${config.apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model: config.model,
+      messages: [
+        {
+          role: "user",
+          content,
+        },
+      ],
+      response_format: { type: "json_object" },
+    }),
+  });
+
+  const rawPayload = await response.text();
+  const payload = parseOpenAIResponsePayload(rawPayload);
+
+  if (!response.ok) {
+    throw new OcrProviderError("ocr_provider_error", openAIErrorMessage(response.status, payload, rawPayload));
+  }
+
+  return payload;
+}
+
 export function getOpenAIReceiptConfig(): OpenAIReceiptConfig {
   assertServerOnly();
 
   const apiKey = process.env.OPENAI_API_KEY;
   const model = process.env.OPENAI_RECEIPT_MODEL;
+  const baseUrl = normalizeOpenAIBaseUrl(process.env.OPENAI_BASE_URL || process.env.OPENAI_API_BASE || "https://api.openai.com/v1");
 
   if (!apiKey) {
     throw new OcrProviderError("ocr_not_configured", "OpenAI OCR is not configured.");
@@ -149,10 +214,33 @@ export function getOpenAIReceiptConfig(): OpenAIReceiptConfig {
     throw new OcrProviderError("ocr_not_configured", "OpenAI receipt model is not configured.");
   }
 
-  return { apiKey, model };
+  return { apiKey, model, baseUrl };
 }
 
-async function buildReceiptContent(input: ReceiptFileInput) {
+function parseOpenAIResponsePayload(rawPayload: string): OpenAIResponsePayload {
+  try {
+    return JSON.parse(rawPayload) as OpenAIResponsePayload;
+  } catch {
+    return {};
+  }
+}
+
+function openAIErrorMessage(status: number, payload: OpenAIResponsePayload, rawPayload: string) {
+  const message = payload.error?.message ?? payload.message ?? payload.msg ?? rawPayload;
+  const compact = message.replace(/\s+/g, " ").trim();
+  return `OpenAI-compatible OCR request failed with ${status}${compact ? `: ${compact.slice(0, 220)}` : "."}`;
+}
+
+function normalizeOpenAIBaseUrl(value: string) {
+  return value.replace(/\/+$/, "").replace(/\/responses$/, "").replace(/\/chat\/completions$/, "");
+}
+
+function isLikelyChatOnlyModel(model: string) {
+  const normalized = model.toLowerCase();
+  return normalized.startsWith("gpt-4o") || normalized.startsWith("gpt-4-turbo") || normalized.startsWith("gpt-3.5");
+}
+
+async function buildResponsesReceiptContent(input: ReceiptFileInput) {
   const dataUrl = await fileToDataUrl(input.file, input.mimeType);
   const textInstruction = { type: "input_text", text: RECEIPT_EXTRACTION_PROMPT };
 
@@ -176,27 +264,97 @@ async function buildReceiptContent(input: ReceiptFileInput) {
   ];
 }
 
+async function buildChatReceiptContent(input: ReceiptFileInput) {
+  const dataUrl = await fileToDataUrl(input.file, input.mimeType);
+  const textInstruction = {
+    type: "text",
+    text: `${RECEIPT_EXTRACTION_PROMPT}
+Return a JSON object with exactly these top-level keys: merchant, date, total, tax, currency, category, notes, confidence, warnings.
+The confidence value must be an object with optional numeric merchant, date, total, tax, currency, and category scores.`,
+  };
+
+  if (input.mimeType === "application/pdf") {
+    return [
+      textInstruction,
+      {
+        type: "file",
+        file: {
+          filename: input.filename,
+          file_data: dataUrl,
+        },
+      },
+    ];
+  }
+
+  return [
+    textInstruction,
+    {
+      type: "image_url",
+      image_url: {
+        url: dataUrl,
+      },
+    },
+  ];
+}
+
 async function fileToDataUrl(file: File | Blob, mimeType: string) {
   const buffer = Buffer.from(await file.arrayBuffer());
   return `data:${mimeType || "application/octet-stream"};base64,${buffer.toString("base64")}`;
 }
 
 function parseStructuredReceiptPayload(payload: OpenAIResponsePayload): OpenAIReceiptJson {
-  const outputText =
-    payload.output_text ??
-    payload.output
-      ?.flatMap((item) => item.content ?? [])
-      .find((content) => content.type === "output_text" && typeof content.text === "string")?.text;
+  const outputText = extractStructuredOutputText(payload);
 
   if (!outputText) {
     throw new OcrProviderError("ocr_provider_error", "OpenAI OCR returned no structured receipt output.");
   }
 
   try {
-    return JSON.parse(outputText) as OpenAIReceiptJson;
+    return JSON.parse(stripJsonFence(outputText)) as OpenAIReceiptJson;
   } catch {
     throw new OcrProviderError("ocr_provider_error", "OpenAI OCR returned invalid structured receipt output.");
   }
+}
+
+function extractStructuredOutputText(payload: OpenAIResponsePayload) {
+  if (typeof payload.output_text === "string") {
+    return payload.output_text;
+  }
+
+  const responsesText = payload.output
+    ?.flatMap((item) => item.content ?? [])
+    .find((content) => content.type === "output_text" && typeof content.text === "string")?.text;
+
+  if (responsesText) {
+    return responsesText;
+  }
+
+  for (const choice of payload.choices ?? []) {
+    const content = choice.message?.content;
+
+    if (typeof content === "string") {
+      return content;
+    }
+
+    const textFromParts = content?.find((part) => part.type === "text" && typeof part.text === "string")?.text;
+    if (textFromParts) {
+      return textFromParts;
+    }
+
+    if (typeof choice.text === "string") {
+      return choice.text;
+    }
+  }
+
+  return null;
+}
+
+function stripJsonFence(value: string) {
+  return value
+    .trim()
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/i, "")
+    .trim();
 }
 
 function normalizeOpenAIReceiptJson(parsed: OpenAIReceiptJson): ReceiptExtractionResult {

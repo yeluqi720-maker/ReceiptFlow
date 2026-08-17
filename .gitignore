@@ -6,6 +6,7 @@ dist
 .env.local
 *.log
 qa/reports/
+qa/temp-public-samples/
 qa/receipt-samples/*
 !qa/receipt-samples/README.md
 !qa/receipt-samples/expected.example.json

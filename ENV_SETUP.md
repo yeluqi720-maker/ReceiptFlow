@@ -30,6 +30,8 @@ NEXT_PUBLIC_SITE_URL=http://127.0.0.1:3000
 OPENAI_API_KEY=
 OPENAI_RECEIPT_MODEL=configure-a-vision-capable-model-before-production
 OCR_PROVIDER=mock
+OPENAI_BASE_URL=
+OPENAI_OCR_API=
 
 NEXT_PUBLIC_SUPABASE_URL=
 SUPABASE_URL=
@@ -54,6 +56,12 @@ POSTHOG_KEY=
 NEXT_PUBLIC_POSTHOG_HOST=
 VERCEL_BLOB_READ_WRITE_TOKEN=
 ```
+
+OpenAI-compatible relay notes:
+- Leave `OPENAI_BASE_URL` blank for the official OpenAI API.
+- Set `OPENAI_BASE_URL` to the relay root URL when using a production relay, for example a URL ending in `/v1`. Do not include `/responses` or `/chat/completions`; the server normalizes those suffixes if they are accidentally included.
+- Set `OPENAI_OCR_API=chat` only when the relay does not support the Responses API. Otherwise the provider tries Responses first and falls back to Chat Completions for OpenAI-compatible errors.
+- `OPENAI_RECEIPT_MODEL` must be a vision-capable model supported by the selected API or relay.
 
 ## 3. Vercel Variables
 
@@ -112,6 +120,7 @@ Dependency note:
 
 Do not enable public OCR traffic until:
 - `OPENAI_API_KEY` is configured.
+- `OPENAI_RECEIPT_MODEL` is configured to a vision-capable model.
 - `OCR_PROVIDER=openai` is set intentionally for production OCR traffic.
 - Supabase rate limiting is implemented.
 - Temporary file cleanup is implemented.
@@ -144,6 +153,8 @@ For OpenAI OCR sample verification, place at least 30 private receipt samples un
 ```bash
 pnpm.cmd qa:openai-ocr-samples
 ```
+
+For a quick relay smoke test before building a private 30-receipt set, use a temporary public receipt image in an ignored folder such as `qa/temp-public-samples/` and submit it to `/api/ocr/extract` with `OCR_PROVIDER=openai`, `OPENAI_API_KEY`, `OPENAI_RECEIPT_MODEL`, and optional `OPENAI_BASE_URL` configured. Do not commit temporary receipt images.
 
 For production OCR gate verification against a production-mode local server:
 

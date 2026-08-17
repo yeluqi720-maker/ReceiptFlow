@@ -57,6 +57,7 @@ Smoke script coverage:
 
 Production gate coverage:
 - `pnpm.cmd qa:production-ocr-gate` expects production-mode `/api/ocr/extract` to return `503 public_ocr_not_configured` when required public OCR env is missing.
+- When public production OCR is fully configured, `pnpm.cmd qa:production-ocr-gate` accepts an OpenAI-backed response and reports `mode: "openai"` instead of requiring the fail-closed 503 response.
 - `pnpm.cmd qa:supabase-live` verifies live `leads`, `export_sessions`, `rate_limits`, and Supabase Storage write readiness when real Supabase env is present.
 - `pnpm.cmd qa:google-oauth-config` verifies local Google OAuth env shape before live export testing.
 - `pnpm.cmd qa:openai-ocr-samples` runs the OpenAI OCR sample set only when `OPENAI_API_KEY`, `OPENAI_RECEIPT_MODEL`, and at least 30 samples are present.

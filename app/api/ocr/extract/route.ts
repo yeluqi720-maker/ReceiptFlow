@@ -73,6 +73,7 @@ export async function POST(request: Request) {
       rows.push(normalizeExtractionToReceiptRow(result, { id, sourceFilename: file.name }));
     } catch (error) {
       const message = providerFailureMessage(provider.name, error);
+      logOcrProviderFailure(provider.name, error);
 
       rows.push({
         id,
@@ -117,12 +118,39 @@ async function enforcePublicOcrRateLimit(input: Parameters<typeof enforceRateLim
   }
 }
 
+function logOcrProviderFailure(providerName: string, error: unknown) {
+  if (error instanceof OcrProviderError) {
+    console.error("receiptflow_ocr_provider_failed", {
+      provider: providerName,
+      code: error.code,
+      message: error.message,
+    });
+    return;
+  }
+
+  console.error("receiptflow_ocr_provider_failed", {
+    provider: providerName,
+    code: "unknown",
+    message: error instanceof Error ? error.message : "Unknown OCR provider error.",
+  });
+}
+
 function providerFailureMessage(providerName: string, error: unknown) {
   if (providerName === "openai") {
-    return error instanceof OcrProviderError && error.code === "ocr_not_configured"
-      ? "OpenAI OCR is not configured. You can still enter this receipt manually."
-      : "Receipt extraction failed. You can still enter this receipt manually.";
+    if (error instanceof OcrProviderError && error.code === "ocr_not_configured") {
+      return "OpenAI OCR is not configured. You can still enter this receipt manually.";
+    }
+
+    if (error instanceof OcrProviderError) {
+      return `Receipt extraction failed: ${sanitizeProviderErrorMessage(error.message)} You can still enter this receipt manually.`;
+    }
+
+    return "Receipt extraction failed. You can still enter this receipt manually.";
   }
 
   return error instanceof OcrProviderError ? error.message : "Mock OCR failed. You can still enter this receipt manually.";
+}
+
+function sanitizeProviderErrorMessage(message: string) {
+  return message.replace(/sk-[A-Za-z0-9_*.-]+/g, "[redacted_api_key]").slice(0, 240);
 }

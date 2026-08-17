@@ -7,6 +7,13 @@ Initial pages:
 - `/scan-receipts-to-google-sheets`
 - `/receipt-to-csv`
 
+Expanded high-intent pages:
+- `/receipt-to-excel`
+- `/scan-receipts-to-excel`
+- `/receipt-ocr-online`
+- `/receipt-scanner-for-taxes`
+- `/receipt-scanner-for-small-business`
+
 Do not launch all long-tail pages until core tool quality is acceptable.
 
 Current implementation note:
@@ -86,10 +93,9 @@ Intent:
 ## 6. Later Pages
 
 Add after validation:
-- `/receipt-scanner-for-small-business`
-- `/receipt-scanner-for-taxes`
-- `/receipt-ocr-online`
 - `/receipt-organizer-for-bookkeepers`
+- spreadsheet template or tutorial pages
+- comparison pages for lightweight export-first alternatives
 
 ## 7. FAQ Seeds
 
@@ -99,3 +105,37 @@ Add after validation:
 - Are my receipt files stored?
 - What fields does ReceiptFlow extract?
 - Can I edit the spreadsheet before exporting?
+
+## 8. SEO And Growth Execution Guardrails For Codex
+
+Use this section when asking Codex to execute SEO, keyword, content, Ads, or growth work for ReceiptFlow.
+
+Core positioning:
+- ReceiptFlow is a no-login receipt-to-spreadsheet web utility for the US market.
+- The first-screen job is upload -> OCR -> editable rows -> CSV/XLSX/Google Sheets export.
+- Do not reposition ReceiptFlow as a full accounting suite, reimbursement platform, tax filing product, cashback app, or receipt rewards app.
+- Do not add login, saved history, Stripe checkout, employee approval, QuickBooks/Xero sync, or account settings during SEO/growth tasks.
+
+Keyword priority:
+- P0: `receipt to spreadsheet`, `receipt to excel`, `scan receipts to excel`, `receipt to csv`, `receipt to csv converter`, `scan receipts to google sheets`.
+- P1: `receipt OCR online`, `free receipt OCR`, `receipt scanner for taxes`, `receipt scanner for small business`, `receipt scanner for business`.
+- P2: `receipt spreadsheet template`, `receipt organizer for bookkeepers`, `receipt tracker for freelancers`.
+- Exclude or negative-match: `cash back`, `rewards`, `gift cards`, `receipt hog`, `fetch`, `fake receipt`, `receipt printer`, `receipt template only`.
+
+Page strategy:
+- Keep the upload tool above the fold on every acquisition page.
+- Use one exact search-intent H1 per page.
+- Match each page to one primary intent; do not stuff every keyword into every page.
+- Keep content practical: example output table, supported files, privacy copy, edit-before-export flow, FAQ, and internal links.
+- Add pages gradually after core OCR/export quality is stable.
+
+Research rules:
+- Prefer real source evidence from Google Trends, Google Autocomplete, Google Ads Keyword Planner, Similarweb, Semrush, Ahrefs, competitor pages, SERPs, and pricing pages.
+- If a paid tool blocks access or requires login, do not invent metrics. State the access limit and use public substitutes such as autocomplete, visible SERP structure, public Similarweb pages, competitor pricing, and manual Google Ads account checks.
+- Separate observed data from inferred recommendations.
+
+Growth rules:
+- Start with high-intent SEO pages and small exact/phrase-match Google Ads tests.
+- Do not run broad-match Ads until conversion data exists.
+- Route each ad group to the exact matching landing page.
+- Track only funnel events and operational metadata; do not send receipt contents, merchant names, totals, source filenames, or raw OCR text to analytics.
