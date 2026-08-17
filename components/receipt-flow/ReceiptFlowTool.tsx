@@ -119,7 +119,7 @@ export function ReceiptFlowTool({
     validation.acceptedFiles.forEach((file) => formData.append("files", file));
     formData.append("sessionId", getSessionId());
 
-    setNotice(`${validation.acceptedFiles.length} file${validation.acceptedFiles.length === 1 ? "" : "s"} queued. Processing mock OCR.`);
+    setNotice(`${validation.acceptedFiles.length} file${validation.acceptedFiles.length === 1 ? "" : "s"} queued. Processing OCR.`);
     setUploadItems([
       ...acceptedItems.map((item) => ({
         ...item,
@@ -136,7 +136,7 @@ export function ReceiptFlowTool({
 
       if (!response.ok) {
         const payload = (await response.json()) as { error?: { message?: string } };
-        throw new Error(payload.error?.message ?? "OCR mock extraction failed.");
+        throw new Error(payload.error?.message ?? "Receipt extraction failed.");
       }
 
       const payload = (await response.json()) as { rows: ReceiptRow[] };
@@ -156,7 +156,7 @@ export function ReceiptFlowTool({
       const needsReviewCount = payload.rows.filter((row) => row.status === "needs_review").length;
       const failedCount = payload.rows.filter((row) => row.status === "failed").length;
       const statusNotice = [
-        `${nextRows.length} mock OCR row${nextRows.length === 1 ? "" : "s"} ready for review.`,
+        `${nextRows.length} OCR row${nextRows.length === 1 ? "" : "s"} ready for review.`,
         needsReviewCount ? `${needsReviewCount} need review.` : "",
         failedCount ? `${failedCount} failed but remain editable.` : "",
         errorMessages.length ? errorMessages.join(" ") : "",
@@ -165,7 +165,7 @@ export function ReceiptFlowTool({
         .join(" ");
       setNotice(statusNotice);
     } catch (error) {
-      const message = error instanceof Error ? error.message : "OCR mock extraction failed.";
+      const message = error instanceof Error ? error.message : "Receipt extraction failed.";
       setRows(
         queuedRows.map((row) => ({
           ...row,
@@ -401,7 +401,7 @@ export function ReceiptFlowTool({
           ReceiptFlow
         </div>
         <nav className="hidden items-center gap-7 text-sm font-medium md:flex">
-          <a href="#tool" className="hover:text-rust">For taxes</a>
+          <a href="#tool" className="hover:text-rust">Upload</a>
           <a href="#preview" className="hover:text-rust">Examples</a>
           <a href="#privacy" className="hover:text-rust">Privacy</a>
           <button className="h-[42px] rounded-[7px] border border-[#d7b98d] bg-[#fff7eb] px-5 font-bold text-[#633f19]">
@@ -410,7 +410,7 @@ export function ReceiptFlowTool({
         </nav>
       </header>
 
-      <section className="mx-auto grid min-h-[calc(100vh-72px)] max-w-[1440px] gap-10 px-6 pb-16 pt-10 sm:px-10 lg:grid-cols-[0.92fr_1.08fr] lg:px-14 lg:pt-12">
+      <section id="tool" className="mx-auto grid min-h-[calc(100vh-72px)] max-w-[1440px] gap-10 px-6 pb-16 pt-10 sm:px-10 lg:grid-cols-[0.92fr_1.08fr] lg:px-14 lg:pt-12">
         <div>
           <h1 className="max-w-[650px] text-[52px] font-black leading-[0.98] tracking-normal sm:text-[64px] lg:text-[62px]">
             {headline}
@@ -448,7 +448,7 @@ export function ReceiptFlowTool({
         <section id="preview" className="self-start overflow-hidden rounded-[8px] border border-line bg-[#fffdf8]">
           <div className="flex items-center justify-between px-4 py-[18px] sm:px-[18px]">
             <h2 className="text-[15px] font-extrabold">March expense cleanup</h2>
-            <span className="rounded-full bg-rust px-3 py-1.5 text-xs font-extrabold text-white">6 fixed</span>
+            <span className="rounded-full bg-rust px-3 py-1.5 text-xs font-extrabold text-white">{totals.fixed} fixed</span>
           </div>
 
           <ReceiptReviewTable
